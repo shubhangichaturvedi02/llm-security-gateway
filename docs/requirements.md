@@ -1,6 +1,6 @@
 # Requirements baseline
 
-Status: proposed implementation baseline, derived from design discussion on 30 December 2026. Product choices agreed in discussion are preserved; sequencing and technical targets are proposed, not measured.
+Status: proposed implementation baseline, established on 30 December 2026. Implementation sequencing and technical targets are proposed, not measured.
 
 ## Actors and problem
 
@@ -9,16 +9,16 @@ Status: proposed implementation baseline, derived from design discussion on 30 D
 - Security/operator reviews tenant-scoped findings, health and performance.
 - LLM provider executes approved inference requests.
 
-Constraints: public portfolio, synthetic data only, approximately one development hour/day for the initial 15-day milestone. No model training or chatbot product. The gateway controls only traffic routed through it.
+Constraints: use synthetic data for development and testing; build the smallest verifiable vertical slice before introducing external dependencies. No model training or chatbot product. The gateway controls only traffic routed through it.
 
 ## Release definitions
 
 - **S0 — Bootstrap:** executable Go HTTP service and health test.
-- **S1 — 15-day vertical slice:** unified API, mock provider, minimal static tenant/application configuration, application authentication, simple policies/detection, non-streaming response checks, redacted audit events; one actual provider and SSE passthrough only if core checks pass. A local demonstration, not deployed SaaS.
+- **S1 — Offline vertical slice:** unified API, mock provider, minimal static tenant/application configuration, application authentication, simple policies/detection, non-streaming response checks, redacted audit events; one actual provider and SSE passthrough only if core checks pass. A local demonstration, not deployed SaaS.
 - **M — Full MVP:** multi-tenant control/data-plane product, BYOK provider adapters, mandatory and application policies, configurable request/response inspection including bounded streaming, configuration distribution, quotas and durable operational requirements.
 - **L — Later:** advanced ML detectors, Kafka event processing where justified, full dashboard and larger-scale operations.
 
-The user's requested multi-tenancy, microservices, streaming and configurable modes remain full-MVP requirements. They are not removed merely because S1 is smaller.
+Multi-tenancy, independent service deployment, streaming and configurable modes remain full-MVP requirements. S1 is an intentionally smaller delivery increment.
 
 ## Functional requirements
 
@@ -73,7 +73,7 @@ The user's requested multi-tenancy, microservices, streaming and configurable mo
 | FR-047 | Provider/model allowlist and per-tenant model access. | S1 static; M managed |
 | FR-048 | Provider fallback, budget accounting and advanced ML evaluation. | L; separate design required |
 
-FR-040 onward consolidates capabilities previously discussed or implied; it is proposed, not additional user-approved scope.
+FR-040 onward documents proposed supporting requirements; review scope and dependencies before implementation.
 
 ## Non-functional requirements
 

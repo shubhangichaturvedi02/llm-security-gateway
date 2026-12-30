@@ -31,4 +31,4 @@ Measure direct mock-provider request vs same workload through gateway. Record ha
 
 ## First acceptance tests
 
-Task 001: GET /healthz 200, JSON/status/content-type; unknown route 404; POST /healthz 405; optional HEAD semantics as documented. Use independent tests and no network port. No tests have been executed yet; the first implementation will create them.
+Task 001: GET /healthz 200, JSON/status/content-type; unknown route 404; POST /healthz 405; optional HEAD semantics as documented. Use independent tests and no network port. No tests have been executed yet; task 001 establishes the first automated checks.

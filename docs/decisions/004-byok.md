@@ -1,7 +1,7 @@
 # ADR-004 — Application-supplied provider credentials
 Status: agreed direction.
 
-Context: user selected application-managed credentials to avoid persistent provider-key storage.
+Context: application-managed credentials avoid persistent provider-key storage and preserve provider-account ownership.
 
 Alternatives: gateway-managed secrets; BYOK; hybrid.
 

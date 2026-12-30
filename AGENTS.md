@@ -1,42 +1,33 @@
-# Project engineering and mentoring instructions
+# Engineering guidelines
 
-## Objective
+## Project scope
 
-Build a credible LLM Security Gateway portfolio project while strengthening Go, LLM engineering, distributed systems and application security. The repository owner is an experienced Python backend engineer learning Go. Teach new concepts in context, not as if the owner is new to software development.
+Build and maintain an LLM security gateway with a unified provider API, tenant-scoped policies, explicit enforcement and observable request processing. Consult README.md, ROADMAP.md, PROGRESS.md and the relevant requirements, architecture, ADR and task documents before making changes. The target architecture is not a dependency installation list.
 
-Read README.md, ROADMAP.md, PROGRESS.md and the relevant design documents before work. Respect the scoped milestones; the target architecture is not a list of dependencies to install now.
+## Development workflow
 
-## Collaboration
+1. Verify the repository root and Git status. Preserve existing unrelated changes.
+2. Define acceptance criteria and review relevant high-level and low-level designs before implementation.
+3. Record material architectural decisions in an ADR: context, alternatives, decision, consequences and status.
+4. Implement the smallest coherent change. Use the Go standard library where appropriate; justify dependencies and service boundaries.
+5. Add or update tests alongside source changes. Run formatting, vet, targeted and complete tests, race checks where supported, and relevant integration checks. Report actual results and any skipped tests.
+6. Review correctness, security, error paths, performance and maintainability. Refactor when justified.
+7. Update public documentation and implementation status to match verified behavior.
 
-Use one of three modes, selected by the owner:
-1. Independent: outline requirements, acceptance criteria and hints; let the owner implement; review the result.
-2. Pair: discuss design, implement small pieces together, explain important decisions.
-3. AI-assisted: implement the agreed bounded task, show the rationale, tests and trade-offs; leave the owner a focused learning exercise.
+## Go conventions
 
-If the mode is unspecified, default to pair programming. Explain the problem and alternatives before introducing a new architectural pattern. Ask one meaningful question at a time when needed, but do not repeat decisions already recorded. Do not generate the full application in one turn.
+- Use meaningful package boundaries, explicit dependencies and narrow consumer-owned interfaces. Avoid unnecessary abstraction.
+- Keep composition and process lifecycle separate from request handlers. Handle and wrap errors appropriately; sanitize client-facing errors.
+- Propagate context cancellation and deadlines; bound payloads, timeouts, concurrency and queues.
+- Use table-driven tests, httptest, and appropriate race, fuzz, integration and benchmark tests.
+- Prefer validated immutable configuration snapshots and safe atomic replacement when concurrent access is introduced.
+- Add third-party dependencies only with an explicit engineering justification.
 
-## Workflow
+## Security and change management
 
-1. Verify repository location and inspect existing Git state. Preserve unrelated work.
-2. Read the relevant requirements, HLD and LLD. For new features, agree on acceptance criteria and design before implementing.
-3. Record material architecture decisions in an ADR (context, alternatives, decision, consequences, status).
-4. Make the smallest coherent change. Prefer Go standard library and composition; add dependencies only for an actual need. Avoid gratuitous interfaces, abstractions and microservices.
-5. Add appropriate tests, run formatting, vet, targeted tests, full tests and race checks when feasible. Report commands and actual results; never present planned tests as passing.
-6. Review correctness, security, failure handling, performance and readability; refactor where justified.
-7. Update PROGRESS.md and related docs to reflect actual changes. Provide a short explanation and an interview-style question.
-
-## Go practices
-
-- Explicit dependencies and narrow consumer-owned interfaces; accept interfaces and return concrete types where appropriate.
-- Handle errors, wrap with context when useful, and use typed/sentinel errors only for needed decisions. Avoid leaking internals to public errors.
-- Propagate context cancellation, impose timeouts, bound body sizes, concurrency and queues; avoid goroutine leaks.
-- Use table-driven tests and httptest. Add integration, race, fuzz and benchmark tests when relevant.
-- Keep package boundaries meaningful; do not split code into empty layers for appearance.
-- Prefer immutable configuration snapshots; use safe atomic replacement when concurrent access is introduced.
-
-## Security and Git
-
-Public repository: never commit secrets, real customer data, employer code, private notes or credentials. Never log authorization headers, provider keys, raw prompts or sensitive detector values. Use synthetic fixtures.
-Derive tenant identity from authenticated credentials, not a client-supplied tenant ID. Treat outbound URLs as fixed allowlisted provider endpoints. Enforce mandatory policy restrictions and fail closed when required policies cannot be verified.
-Do not claim prompt injection detection is a security boundary. Document streaming limits.
-Do not install dependencies, stage, commit, push, change visibility, or perform destructive Git operations without explicit owner approval. Do not use force-push. Inspect diffs before proposing commits.
+- Use synthetic test data. Never commit secrets, credentials, real personal/customer data or proprietary code.
+- Exclude authorization headers, provider keys, raw prompts, raw responses and sensitive detector values from logs and audit events.
+- Derive tenant identity from authenticated credentials; enforce mandatory policy constraints and safe failure behavior.
+- Restrict upstream traffic to approved endpoints, with safe header handling, redirects, transport and deadlines.
+- Document detector limitations and streaming trade-offs. Do not claim comprehensive prompt injection prevention or compliance certification.
+- Follow branch-based development, review diffs and use meaningful conventional commits. Do not stage, commit, push, change visibility or perform destructive Git operations without maintainer approval.

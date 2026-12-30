@@ -1,6 +1,6 @@
 # Security
 
-This is a learning project under development, not a production security control or compliance-certified service. Do not use it with real confidential information, patient records or live credentials unless appropriate controls have been implemented and independently reviewed.
+This project is under active development, not a production security control or compliance-certified service. Do not use it with real confidential information, patient records or live credentials unless appropriate controls have been implemented and independently reviewed.
 
 Use synthetic data. Do not post API keys, raw prompts, confidential output or detailed exploit material in public issues. For a vulnerability, use GitHub private vulnerability reporting if enabled; otherwise ask the maintainer for a private channel before sharing sensitive details. No reporting SLA is promised.
 

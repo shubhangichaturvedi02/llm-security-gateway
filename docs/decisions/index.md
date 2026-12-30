@@ -1,6 +1,6 @@
 # Architecture decisions
 
-An ADR captures context, alternatives, decision and consequences. "Agreed direction" means the product choice was discussed; technical details labeled proposed still require review.
+An ADR captures context, alternatives, decision and consequences. "Agreed direction" identifies the accepted design direction; technical details labeled proposed still require review.
 
 | ADR | Topic | Status |
 |---|---|---|

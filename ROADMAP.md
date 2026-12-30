@@ -1,36 +1,27 @@
-# Roadmap
+# Product roadmap
 
-One hour/day for implementation, alongside NeetCode and separate LLM learning. Dates are study days, not promises. If a task takes longer, carry it forward rather than skip testing.
+The project is in active design and implementation planning. Versions below describe planned product increments; none are released yet. Release gates depend on verified functionality, not dates.
 
-| Day | Focus | Deliverable / evidence |
+| Release | Scope | Exit criteria |
 |---|---|---|
-| 1 | Setup and baseline documentation | Repo, reviewed requirements, first documentation commit |
-| 2 | HLD and slice design review | Scope accepted; ADRs reviewed |
-| 3 | Go modules, packages, HTTP lifecycle | Task 001 health endpoint and test |
-| 4 | JSON handling, limits, errors | API contract and handler tests |
-| 5 | Interfaces, adapter pattern | Mock provider and normalized response |
-| 6 | Authentication and context | Static app identity; isolation tests |
-| 7 | Configuration and policy inheritance | Effective policy resolver tests |
-| 8 | Detectors and findings | Email and prompt-risk detectors; table tests |
-| 9 | Enforcement strategy | MASK, BLOCK, FLAG, ALLOW precedence tests |
-| 10 | Failure and deadlines | Error/fail-closed tests, cancellation |
-| 11 | Outgoing non-streaming inspection | Response block/mask tests |
-| 12 | Redacted audit and resource limits | Log assertions and body bounds |
-| 13 | End-to-end and CI | Repeatable offline integration suite |
-| 14 | Refactor and evaluate | Small synthetic dataset, report detection metrics |
-| 15 | Document and demo | Reviewed first release candidate; real provider or SSE only if spare time |
+| v0.1 — Gateway foundation | Go HTTP service, health endpoint, request/response schema and provider abstraction; offline mock | HTTP and provider contract tests; deterministic local single-provider flow |
+| v0.2 — Policy and security engine | Static tenant/app identity, mandatory policy resolution, input and non-streaming output checks, redacted security events | Auth/tenant isolation, policy precedence, detection/enforcement, error and cancellation tests; offline end-to-end demo |
+| v0.3 — Access and provider management | Real provider integration with BYOK, provider/model allowlist, local quota controls, application key lifecycle design | Sanitized upstream errors, allowed destinations, credential redaction and quota tests |
+| v0.4 — Control plane | Independent service, persistent tenant/application/policy administration, versioned snapshots, secure configuration distribution and expiry | Tenant-scoped admin authorization, missed-update/reconciliation and hard-expiry tests |
+| v0.5 — Streaming | SSE handling; PASSTHROUGH, BUFFERED and STRICT response modes | Documented compatibility, cross-chunk checks for supported detectors, buffer limits, cancellation and stream failure tests |
+| v0.6 — Distributed resource management | Shared quotas, bounded concurrency and queues, backpressure and fair scheduling | Multi-instance quota tests, overload/cancellation and tenant fairness measurements |
+| v0.7 — Security event pipeline | Durable redacted audit events; Kafka if replay and independent consumers justify it | Delivery/failure semantics, retention, tenant isolation and idempotency verified |
+| v0.8 — Observability and performance | Structured logs, metrics, traces where appropriate, repeatable load/evaluation benchmarks | Documented results, limitations and reproducible workload |
+| v1.0 — Release candidate | Deployable system, integration/security verification, operational documentation | Review the full MVP gate in docs/requirements.md; no production-readiness claim without independent validation |
 
-## After the first slice
+## Requirement milestone mapping
 
-- **M1:** Real provider adapter with transient BYOK, approved HTTPS endpoint, model allowlist, error mapping, usage and timeout tests.
-- **M2:** Extract control plane as a separate Go executable, PostgreSQL-backed administration, scoped admin auth, hashed app key verification, immutable policy snapshots, monotonic version, reconciliation and hard expiry.
-- **M3:** Redis shared quotas, concurrency control and fair bounded scheduling. Add distributed load tests.
-- **M4:** SSE parsing and three response modes; bounded detector-compatible buffering, strict non-streaming equivalence, disconnect cancellation and security tests.
-- **M5:** Durable audit pipeline, event semantics/outbox design, Kafka if independent consumers and replay justify it; monitoring, deployment and hardening.
-- **Later:** Python detection service, semantic evaluation, Kubernetes, dashboard, advanced provider routing, cost budgets and comparative Bedrock experiment.
-
-M1–M5 are milestones, not assigned durations. Independently deployable control/data planes and streaming are still requirements for the full MVP.
+- S0 (bootstrap): first task within v0.1.
+- S1 (offline vertical slice): v0.1–v0.2, with a real provider and SSE passthrough only as optional early work if the core gate is met.
+- M (full MVP): v0.3–v1.0, with scope defined in the requirements baseline.
+- M1–M5: real provider (v0.3); control plane (v0.4); distributed resource management (v0.6); streaming (v0.5); durable events/operations (v0.7–v1.0).
+- L (future): ML-based detection service, advanced provider fallback and budget accounting, comparative guardrails evaluation, dashboard, Kubernetes and larger-scale optimization where justified.
 
 ## Definition of done
 
-Each increment has reviewed requirements, relevant design and tests; formatting and vet clean; failure paths considered; doc updates; actual commands/results recorded; commit reviewed by owner. Do not mark any feature implemented solely because a document describes it.
+A release increment requires reviewed acceptance criteria, relevant design updates, automated tests, formatting and static checks, security/failure-path review, actual test and benchmark evidence when applicable, and updated documentation. Planned features must not be described as implemented or released.

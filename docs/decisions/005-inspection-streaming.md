@@ -1,7 +1,7 @@
 # ADR-005 — Response inspection and streaming
 Status: agreed direction; implementation deferred until full MVP milestone.
 
-Context: user requires both streaming and independently configurable request/response policy.
+Context: clients require both streaming and independently configurable request/response policies.
 
 Alternatives: input-only; complete output only; configurable passthrough, buffered and strict.
 

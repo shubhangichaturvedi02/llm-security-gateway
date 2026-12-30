@@ -1,6 +1,6 @@
 # High-level design
 
-Status: baseline for review. Product choices reflect discussion; specific infrastructure and numerical defaults require validation.
+Status: baseline for review. Infrastructure choices and numerical defaults require validation.
 
 ## 1. System boundaries
 
@@ -94,7 +94,7 @@ For the initial slice use request body limits and deadlines; sequential detector
 
 ## 9. Observability and durability
 
-Log request ID, tenant/app identifiers, policy version, provider/model, outcomes, rule IDs, timing and usage counts if available. No raw content, secret material or high-cardinality metric labels containing user data. Sanitize upstream errors. Distinguish allowed/blocked/failed/overloaded. Basic local logs are a learning implementation; durable auditing later needs explicit delivery guarantees, retention and failure policy; do not claim audit compliance. For mandatory audit delivery, define fail-closed requirements before forwarding traffic.
+Log request ID, tenant/app identifiers, policy version, provider/model, outcomes, rule IDs, timing and usage counts if available. No raw content, secret material or high-cardinality metric labels containing user data. Sanitize upstream errors. Distinguish allowed/blocked/failed/overloaded. Basic local logs are the initial implementation; durable auditing later needs explicit delivery guarantees, retention and failure policy; do not claim audit compliance. For mandatory audit delivery, define fail-closed requirements before forwarding traffic.
 
 ## 10. Risks and open decisions
 
