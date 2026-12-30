@@ -1,0 +1,24 @@
+# Local secrets/configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+# Go build/test output
+/bin/
+/dist/
+*.test
+coverage.out
+coverage.html
+*.prof
+# Local tools, editor and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+__pycache__/
+.venv/
